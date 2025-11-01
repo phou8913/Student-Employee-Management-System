@@ -1,9 +1,6 @@
 package com.ph.controller;
 
-import com.ph.pojo.Emp;
-import com.ph.pojo.EmpQueryParam;
-import com.ph.pojo.PageResult;
-import com.ph.pojo.Result;
+import com.ph.pojo.*;
 import com.ph.service.EmpService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,4 +80,12 @@ public class EmpController {
         empService.update(emp);
         return Result.success();
     }
+
+    @GetMapping("/list")
+    public Result list(){
+        log.info("Query all employee data");
+        List<Emp> empList = empService.findAll();
+        return Result.success(empList);
+    }
+
 }

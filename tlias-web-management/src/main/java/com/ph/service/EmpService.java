@@ -36,4 +36,9 @@ Batch delete employers
     Modify Employers
      */
     void update(Emp emp);
+
+
+    //Get all employees
+    List<Emp> findAll();
+
 }

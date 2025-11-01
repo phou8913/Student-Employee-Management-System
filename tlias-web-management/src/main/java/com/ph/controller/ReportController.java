@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+//This is for report data statistics
+
 @Slf4j
 @RestController
 @RequestMapping("/report")

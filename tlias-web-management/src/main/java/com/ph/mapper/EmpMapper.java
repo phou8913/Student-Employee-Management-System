@@ -32,7 +32,7 @@ public interface EmpMapper {
 //    public List<Emp> list(String name, Integer gender, LocalDate begin, LocalDate end);
 
 //conditional query
-public List<Emp> list(EmpQueryParam empQueryParam);
+List<Emp> list(EmpQueryParam empQueryParam);
 
     /**
      * Add new employees' basic info
@@ -65,4 +65,8 @@ public List<Emp> list(EmpQueryParam empQueryParam);
     //Count the number of employers' gender
     @MapKey("name")
     List<Map<String, Object>> countEmpGenderData();
+
+    //Get all employees
+    @Select("select e.*,d.name deptName from emp e left join dept d on e.dept_id=d.id order by e.update_time desc;")
+    List<Emp> findAll();
 }
