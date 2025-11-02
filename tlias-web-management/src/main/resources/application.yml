@@ -40,5 +40,5 @@ management:
     web:
       exposure:
         include: mappings    # 暴露 /actuator/mappings
-  
+
 

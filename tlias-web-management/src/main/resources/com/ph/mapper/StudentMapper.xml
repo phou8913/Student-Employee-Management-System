@@ -80,4 +80,30 @@
     <select id="getById" resultType="com.ph.pojo.Student">
         select * from student where id = #{id}
     </select>
+    <!-- count student degree data -->
+    <select id="countStudentDegreeData" resultType="java.util.Map">
+        select
+            (case degree when 1 then 'Middle school'
+                         when 2 then 'High school'
+                         when 3 then 'Diploma'
+                         when 4 then 'Bachelor'
+                         when 5 then 'Master'
+                         else 'Other' end) name,
+            count(*) value
+        from student group by degree
+    </select>
+
+    <!-- get class size data -->
+    <select id="countClazzSizeData" resultType="java.util.Map">
+        select
+            (case student.clazz_id when 1 then 'Class 1'
+                                   when 2 then 'Class 2'
+                                   when 3 then 'Class 3'
+                                   when 4 then 'Class 4'
+                                   when 5 then 'Class 5'
+                                   else 'Other' end) clazzname,
+            count(*) total
+        from student group by clazzname
+        order by total
+    </select>
 </mapper>

@@ -1,14 +1,13 @@
 package com.ph.mapper;
 
+import com.ph.pojo.ClazzOption;
 import com.ph.pojo.Student;
 import com.ph.pojo.StudentQueryParam;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface StudentMapper {
@@ -31,4 +30,12 @@ public interface StudentMapper {
     // Record violation
     @Update("update student set violation_score=violation_score+#{score} where id=#{id}")
     void violation(Integer id, Integer score);
+
+
+    List<Map<String, Object>> countStudentDegreeData();
+
+    // Get class size data
+    List<Map<String, Object>> countClazzSizeData();
+
+
 }
