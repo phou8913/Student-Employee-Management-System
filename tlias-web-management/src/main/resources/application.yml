@@ -25,6 +25,7 @@ mybatis:
 logging:
   level:
     org.springframework.jdbc.support.JdbcTransactionManager: debug
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: DEBUG
 
 #Ali Cloud OSS
 aliyun:
@@ -32,3 +33,12 @@ aliyun:
     endpoint: https://oss-cn-beijing.aliyuncs.com
     bucketName: java-ai-heima9
     region: cn-beijing
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: mappings    # 暴露 /actuator/mappings
+  
+

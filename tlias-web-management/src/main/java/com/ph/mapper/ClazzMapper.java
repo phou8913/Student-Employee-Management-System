@@ -35,4 +35,9 @@ public interface ClazzMapper {
 
     //Modified classes by ID
     void updateById(Clazz clazz);
+
+    //Get all classes
+    @Select("select id,name,room,begin_date,end_date,master_id,subject,create_time,update_time " +
+            "from clazz order by update_time desc;")
+    List<Clazz> findAll();
 }

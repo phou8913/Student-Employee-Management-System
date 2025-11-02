@@ -24,4 +24,7 @@ public interface ClazzService {
 
     //Modified classes by ID
     void updateById(Clazz clazz);
+
+    //Get all classes
+    List<Clazz> findAll();
 }

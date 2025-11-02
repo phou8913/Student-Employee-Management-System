@@ -19,8 +19,9 @@ public class ClazzController {
     //Paginated query of all class information
     @Autowired
     private ClazzService clazzService;
+
     @GetMapping
-    public Result page(ClazzQueryParam clazzQueryParam){
+    public Result page(ClazzQueryParam clazzQueryParam) {
         log.info("Query all class data: {}", clazzQueryParam);
         PageResult<Clazz> pageResult = clazzService.page(clazzQueryParam);
         return Result.success(pageResult);
@@ -35,16 +36,16 @@ public class ClazzController {
 
 
     //Query class data by ID
-    @GetMapping("/{id}")
-    public Result getById(@PathVariable Integer id){
+    @GetMapping("/{id:\\d+}")
+    public Result getById(@PathVariable Integer id) {
         log.info("Get Class by ID: {}", id);
-       Clazz clazz = clazzService.getById(id);
-         return Result.success(clazz);
+        Clazz clazz = clazzService.getById(id);
+        return Result.success(clazz);
     }
 
     //Batch delete classes
     @DeleteMapping("/{id}")
-    public Result delete(@PathVariable Integer id){
+    public Result delete(@PathVariable Integer id) {
         log.info("Delete Classes: {}", id);
         clazzService.deleteByID(id);
         return Result.success();
@@ -52,7 +53,7 @@ public class ClazzController {
 
     //Add classes
     @PostMapping
-    public Result add(@RequestBody Clazz clazz){
+    public Result add(@RequestBody Clazz clazz) {
         log.info("Add Class: {}", clazz);
         clazzService.add(clazz);
         return Result.success();
@@ -60,10 +61,17 @@ public class ClazzController {
 
     //Update classes
     @PutMapping
-    public Result update(@RequestBody Clazz clazz){
+    public Result update(@RequestBody Clazz clazz) {
         log.info("Update Class: {}", clazz);
         clazzService.updateById(clazz);
         return Result.success();
     }
 
+    //Get all classes
+    @GetMapping("/list")
+    public Result list() {
+        log.info("Query all class data");
+        List<Clazz> clazzList = clazzService.findAll();
+        return Result.success(clazzList);
+    }
 }
