@@ -69,4 +69,8 @@ List<Emp> list(EmpQueryParam empQueryParam);
     //Get all employees
     @Select("select e.*,d.name deptName from emp e left join dept d on e.dept_id=d.id order by e.update_time desc;")
     List<Emp> findAll();
+
+    //Select employee by username and password
+    @Select("select id, username, name from emp where username=#{username} and password=#{password};")
+    Emp selectByUsernameAndPassword(Emp emp);
 }

@@ -2,6 +2,7 @@ package com.ph.service;
 
 import com.ph.pojo.Emp;
 import com.ph.pojo.EmpQueryParam;
+import com.ph.pojo.LoginInfo;
 import com.ph.pojo.PageResult;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -41,4 +42,6 @@ Batch delete employers
     //Get all employees
     List<Emp> findAll();
 
+    //Login
+    LoginInfo login(Emp emp);
 }

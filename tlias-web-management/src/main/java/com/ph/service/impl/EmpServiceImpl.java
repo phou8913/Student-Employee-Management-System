@@ -7,6 +7,8 @@ import com.ph.mapper.EmpMapper;
 import com.ph.pojo.*;
 import com.ph.service.EmpLogService;
 import com.ph.service.EmpService;
+import com.ph.utils.JwtUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,8 +17,11 @@ import org.springframework.util.CollectionUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+@Slf4j
 @Service
 public class EmpServiceImpl implements EmpService {
     @Autowired
@@ -121,5 +126,24 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public List<Emp> findAll() {
         return empMapper.findAll();
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+        //1. Call Mapper Interface to query employers by username and password
+        Emp e=empMapper.selectByUsernameAndPassword(emp);
+        //2. Check if the employer exists
+        if(e!=null){
+            //Exists, return LoginInfo
+            log.info("User login successful:{}",e);
+            //Generate token
+            Map<String, Object> claims=new HashMap<>();
+            claims.put("id",e.getId());
+            claims.put("username",e.getUsername());
+            String jwt = JwtUtils.generateToken(claims);
+            return new LoginInfo(e.getId(),e.getUsername(),e.getName(),jwt);
+        }
+        //3. Doesn't exist, return null
+        return null;
     }
 }
