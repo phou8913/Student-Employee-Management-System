@@ -1,5 +1,6 @@
 package com.ph.controller;
 
+import com.ph.anno.Log;
 import com.ph.pojo.Dept;
 import com.ph.pojo.Result;
 import com.ph.service.DeptService;
@@ -49,6 +50,7 @@ public class DeptController {
 
     //Method3 Omit @RequestParam (The request parameter names passed from the frontend
     // are the same as the parameter names of the method on the server.)[Recommended]
+    @Log
         @DeleteMapping("/depts")
     public Result delete(Integer id) {
 //        System.out.println("Delete department by ID: " + id);
@@ -60,6 +62,7 @@ public class DeptController {
     /*
     Add departments
      */
+    @Log
     @PostMapping("/depts")
     public Result add(@RequestBody Dept dept){
 //        System.out.println("Added departments: "+dept);
@@ -89,6 +92,7 @@ public class DeptController {
     /**
      * Modify department
      * */
+    @Log
     @PutMapping("/depts")
     public Result update(@RequestBody Dept dept){
 //        System.out.println("Modify department: "+dept);

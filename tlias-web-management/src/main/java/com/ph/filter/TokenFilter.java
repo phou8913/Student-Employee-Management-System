@@ -1,6 +1,8 @@
 package com.ph.filter;
 
+import com.ph.utils.CurrentHolder;
 import com.ph.utils.JwtUtils;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -43,7 +45,10 @@ public class TokenFilter implements Filter {
 
         //5. If the token exists, validate the token
         try {
-            JwtUtils.parseToken(token);
+            Claims claims = JwtUtils.parseToken(token);
+            Integer empIp = Integer.valueOf(claims.get("id").toString());
+            CurrentHolder.setCurrentId(empIp);
+            log.info("Currently logged-in employee id: {}, store it in ThreadLocal",empIp);
         } catch (Exception e) {
             log.info("Token does not exist, return 401");
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); //401 Unauthorized
@@ -53,10 +58,13 @@ public class TokenFilter implements Filter {
         //6. If the token is valid, let it pass.
         log.info("Token is valid, let it pass");
         filterChain.doFilter(request,response);
+
+
+
     }
 
     @Override
     public void destroy() {
-        Filter.super.destroy();
+        CurrentHolder.remove();
     }
 }
